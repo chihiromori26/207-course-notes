@@ -68,8 +68,16 @@ public class Extractor {
    */
   public static List<String> findCourseCodes(String text) {
     List<String> results = new ArrayList<>();
-    // TODO: get a Matcher for text from COURSE_CODE, then loop with find(),
-    //       adding matcher.group() to results each time.
+    Matcher m = COURSE_CODE.matcher(text);
+    // search tool knowing the pattern to look for, and the text to search in.
+    // It also remembers where it has got to in the text, which is why it has state.
+    while (m.find())
+    // A Matcher has neither: you don't know how many matches the text contains, and you can't ask for its index.
+      // You can only ask it to find the next one. find() does that.
+    {
+      results.add(m.group());
+      // group() returns the matched text state.
+    }
     return results;
   }
 
@@ -83,8 +91,10 @@ public class Extractor {
    */
   public static List<String> findCourseNumbers(String text) {
     List<String> results = new ArrayList<>();
-    // TODO: same loop as above, but add matcher.group(1) — the text captured by
-    //       the parenthesised (\d{3}) group — instead of the whole match.
+    Matcher m = COURSE_CODE.matcher(text);
+    while (m.find()) {
+      results.add(m.group(1));
+    }
     return results;
   }
 
@@ -97,7 +107,7 @@ public class Extractor {
    * @return the text with each email address replaced by {@code ***}
    */
   public static String maskEmails(String text) {
-    // TODO: get a Matcher for text from EMAIL and return matcher.replaceAll(MASK).
-    return text;
+    Matcher m = EMAIL.matcher(text);
+    return m.replaceAll(MASK);
   }
 }
